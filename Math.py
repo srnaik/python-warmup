@@ -46,3 +46,7 @@ if high_income and good_credit and not student:
     print("Eligible For Loan")
 else:
     print("Not Eligible For Loan")
+
+# Chaining comparison operators (Age should be between 18 and 65)
+if 18 <= age < 65:
+    print("Eligible")
