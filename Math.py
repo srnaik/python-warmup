@@ -50,3 +50,12 @@ else:
 # Chaining comparison operators (Age should be between 18 and 65)
 if 18 <= age < 65:
     print("Eligible")
+
+success = False
+for number in range(1,4):
+    print("Attempt",number, number * ".")
+    if success:
+        print("Success!")
+        break
+else:
+    print("Attempted 3 time and failed.")
