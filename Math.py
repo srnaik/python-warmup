@@ -58,4 +58,12 @@ for number in range(1,4):
         print("Success!")
         break
 else:
-    print("Attempted 3 time and failed.")
+    print("Attempted 3 times and failed.")
+
+# Nested Loop
+for x in range(5):
+    for y in range(5):
+        print(f"{x}, {y}")
+
+#Iterables
+print(type(range(5)))
