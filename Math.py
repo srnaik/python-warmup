@@ -67,3 +67,21 @@ for x in range(5):
 
 #Iterables
 print(type(range(5)))
+
+
+def greet():
+    print("Hi There")
+    print("Welcome Abord")
+
+greet()
+
+def greet(first_name, last_name):
+    print(f"Hi {first_name} {last_name}")
+    print("Welcome Abord")
+
+greet("Sachin", "Naik")
+
+def get_greeting(name):
+    return f"Hi {name}"
+
+print(get_greeting("Sachin"))
