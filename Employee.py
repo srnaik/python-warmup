@@ -1,3 +1,5 @@
+import datetime
+
 class Employee:
     #class variables
     number_of_employees = 0
@@ -14,6 +16,21 @@ class Employee:
 
     def apply_raise(self):
         self.pay = int(self.pay * Employee.raise_amount)
+
+    @classmethod
+    def set_raise_amount(cls, amount):
+        cls.raise_amount = amount
+
+    @classmethod
+    def from_string(cls, emp_string):
+        first, last, pay = emp_string.split("-")
+        return cls(first, last, pay)
+
+    @staticmethod
+    def is_workday(day):
+        if day.weekday() == 5 or day.weekday() == 6:
+            return False
+        return True
 
 
 emp_1 = Employee("Sachin", "Naik",100000)
@@ -34,5 +51,21 @@ print(emp_1.__dict__)
 print(emp_2.__dict__)
 print(Employee.__dict__)
 
+Employee.set_raise_amount(1.05)
+print(Employee.raise_amount)
+print(emp_1.raise_amount)
+print(emp_2.raise_amount)
 
+emp_str_1 = 'John-Doe-70000'
+emp_str_2 = 'Mary-Doe-90000'
 
+emp_3 = Employee.from_string(emp_str_1)
+print(emp_3.__dict__)
+emp_4 = Employee.from_string(emp_str_2)
+print(emp_4.__dict__)
+
+my_date = datetime.date(2016,7,10)
+print(Employee.is_workday(my_date))
+
+my_date = datetime.date(2016,7,11)
+print(Employee.is_workday(my_date))
