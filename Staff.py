@@ -13,6 +13,12 @@ class Staff:
     def apply_raise(self):
         self.pay = int(self.pay * self.raise_amount)
 
+    def __repr__(self):
+        return f"{self.first} {self.last}"
+
+    def __str__(self):
+        return f"{self.first} {self.last}"
+
 class Developer(Staff):
     def __init__(self, first,last,pay,prog_lang):
         super().__init__(first,last,pay)
@@ -56,3 +62,5 @@ print(isinstance(mgr_1,Staff))
 print(issubclass(Manager,Staff))
 print(issubclass(Developer,Staff))
 print(issubclass(Developer,Manager))
+
+print(dev_1)
