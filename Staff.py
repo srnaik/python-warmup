@@ -7,8 +7,25 @@ class Staff:
         self.last = last
         self.pay = pay
 
+    @property
+    def email(self):
+        return '{}{}@email.com'.format(self.first, self.last)
+
+    @property
     def fullname(self):
-        return f"{self.first} {self.last}"
+        return '{} {}'.format(self.first, self.last)
+
+    @fullname.setter
+    def fullname(self,name):
+        first, last = name.split(' ')
+        self.first = first
+        self.last = last
+
+    @fullname.deleter
+    def fullname(self):
+        print('Delete Name!')
+        self.first = None
+        self.last = None
 
     def apply_raise(self):
         self.pay = int(self.pay * self.raise_amount)
@@ -48,12 +65,19 @@ dev_1 = Developer('Sachin', 'Naik',100000,'Python')
 dev_2 = Developer('Rahul', 'Dravid',115000, 'Java')
 print(dev_1.__dict__)
 print(dev_2.__dict__)
+print(dev_2.email)
+print(dev_1.email)
+
+dev_1.fullname = 'Saurav Ganguly'
+print(dev_1.fullname)
+print(dev_1.email)
 
 mgr_1 = Manager('Kapil','Dev',130000,[dev_1])
 print(mgr_1.__dict__)
 
 mgr_1.add_emp(dev_2)
 print(mgr_1.print_emps())
+print(mgr_1.email)
 
 print(isinstance(mgr_1,Manager))
 print(isinstance(mgr_1,Developer))
@@ -64,3 +88,7 @@ print(issubclass(Developer,Staff))
 print(issubclass(Developer,Manager))
 
 print(dev_1)
+
+del dev_1.fullname
+
+print(dev_1.fullname)
